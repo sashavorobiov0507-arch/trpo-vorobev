@@ -1,0 +1,10 @@
+# редакторы и ОС
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+# локальные файлы
+*.log
+.env
+/vendor/
