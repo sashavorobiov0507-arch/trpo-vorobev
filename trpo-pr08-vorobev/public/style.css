@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f6f8; color: #20242b; font-family: Arial, sans-serif; }
+a { color: inherit; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 18px max(24px, calc((100% - 1100px) / 2)); background: #fff; border-bottom: 1px solid #e6e8ec; }
+.logo { font-size: 20px; font-weight: 700; text-decoration: none; }
+.container { width: min(1100px, calc(100% - 32px)); margin: 36px auto; min-height: 65vh; }
+.page-heading { margin-bottom: 24px; }
+h1 { margin: 6px 0 10px; font-size: 32px; }
+.eyebrow, .category { color: #64748b; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.muted { color: #687386; }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; padding: 18px; margin-bottom: 20px; background: #fff; border: 1px solid #e6e8ec; border-radius: 12px; }
+label { display: grid; gap: 7px; color: #4b5563; font-size: 14px; }
+select, button { min-height: 40px; padding: 8px 12px; border: 1px solid #d5dae1; border-radius: 7px; background: #fff; font: inherit; }
+button { cursor: pointer; color: #fff; background: #263b63; border-color: #263b63; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.product-card, .product-details, .empty-state { padding: 22px; background: #fff; border: 1px solid #e6e8ec; border-radius: 12px; }
+.product-card h2 { min-height: 48px; font-size: 19px; }
+.price { color: #1d355d; font-size: 21px; font-weight: 700; }
+.price.large { font-size: 28px; }
+.link, .back-link { display: inline-block; margin-top: 8px; color: #264b83; font-weight: 600; }
+.back-link { margin: 0 0 18px; }
+.product-details { max-width: 650px; }
+.empty-state { text-align: center; padding: 48px 20px; }
+.footer { padding: 24px; text-align: center; color: #788294; border-top: 1px solid #e6e8ec; background: #fff; }
+@media (max-width: 600px) { .filters { align-items: stretch; flex-direction: column; } .filters label, select, button { width: 100%; } h1 { font-size: 27px; } }
