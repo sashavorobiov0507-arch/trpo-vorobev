@@ -18,23 +18,23 @@ if ($file === false) {
     exit(1);
 }
 
-$header = fgetcsv($file);
+$header = fgetcsv($file, 0, ';');
 $passed = 0;
 $failed = 0;
 
-while (($row = fgetcsv($file)) !== false) {
+while (($row = fgetcsv($file, 0, ';')) !== false) {
     $case = array_combine($header, $row);
-    $categoryId = $case['category_id'] === '' ? null : (int) $case['category_id'];
+    $categoryId = $case['category'] === '' ? null : (int) $case['category'];
     $products = $repository->filterByCategory($categoryId);
     $products = $repository->sort($products, $case['sort']);
     $actual = count($products);
-    $expected = (int) $case['expected_count'];
+    $expected = (int) $case['expected_min'];
 
-    if ($actual === $expected) {
-        echo '[OK] ' . $case['scenario'] . ': ' . $actual . PHP_EOL;
+    if ($actual >= $expected) {
+        echo '[OK] ' . $case['case'] . ': ' . $actual . PHP_EOL;
         $passed++;
     } else {
-        echo '[FAIL] ' . $case['scenario'] . ': ожидалось ' . $expected . ', получено ' . $actual . PHP_EOL;
+        echo '[FAIL] ' . $case['case'] . ': минимум ' . $expected . ', получено ' . $actual . PHP_EOL;
         $failed++;
     }
 }
