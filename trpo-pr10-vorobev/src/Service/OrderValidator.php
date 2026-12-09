@@ -28,12 +28,10 @@ final class OrderValidator
             $errors['email'] = 'Укажите корректный email';
         }
 
-        if ($address === '') {
-            $errors['address'] = 'Укажите адрес или пункт получения';
-        }
-
         if ($delivery === '' || $this->deliveries->find($delivery) === null) {
             $errors['delivery'] = 'Выберите способ доставки';
+        } elseif ($delivery === 'courier' && $address === '') {
+            $errors['address'] = 'Укажите адрес доставки';
         }
 
         return $errors;

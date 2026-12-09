@@ -21,8 +21,8 @@
             <?php endif; ?>
         </label>
         <label>
-            Адрес или пункт получения
-            <input type="text" name="address" value="<?= htmlspecialchars($old['address'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            Адрес доставки
+            <input type="text" name="address" value="<?= htmlspecialchars($old['address'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             <?php if (isset($errors['address'])): ?>
                 <span class="error"><?= htmlspecialchars($errors['address'], ENT_QUOTES, 'UTF-8') ?></span>
             <?php endif; ?>
