@@ -2,36 +2,9 @@
 import itemsData from './data/items.json';
 import filtersData from './data/filters.json';
 import uiStatesData from './data/ui_states.json';
+import { createItem, filterItems, nextStatus, prepareItems, removeItem } from './utils/tasks.js';
 import FilterPanel from './components/FilterPanel.vue';
 import ItemList from './components/ItemList.vue';
-
-const allowedStatuses = new Set(['new', 'doing', 'done']);
-
-function prepareItems(rows) {
-  if (!Array.isArray(rows)) {
-    throw new Error('Не удалось загрузить список задач');
-  }
-
-  const ids = new Set();
-
-  return rows.map((row) => {
-    const id = Number(row.id);
-    const title = String(row.title ?? '').trim();
-    const status = String(row.status ?? '');
-    const priority = Number(row.priority);
-
-    if (!Number.isInteger(id) || id < 1 || ids.has(id)) {
-      throw new Error('В данных найдены некорректные идентификаторы');
-    }
-
-    if (!title || !allowedStatuses.has(status) || !Number.isInteger(priority)) {
-      throw new Error('В данных найдена некорректная задача');
-    }
-
-    ids.add(id);
-    return { id, title, status, priority };
-  });
-}
 
 export default {
   name: 'App',
@@ -55,15 +28,7 @@ export default {
   },
   computed: {
     visibleItems() {
-      const query = this.searchQuery.trim().toLocaleLowerCase('ru');
-
-      return this.items.filter((item) => {
-        const matchesFilter = this.activeFilter === 'all'
-          || item.status === this.activeFilter;
-        const matchesQuery = item.title.toLocaleLowerCase('ru').includes(query);
-
-        return matchesFilter && matchesQuery;
-      });
+      return filterItems(this.items, this.activeFilter, this.searchQuery);
     },
     totalCount() {
       return this.items.length;
@@ -109,49 +74,32 @@ export default {
         this.loading = false;
       }
     },
-    createItem() {
-      const title = this.newTitle.trim();
-
-      if (!title) {
-        this.formError = 'Введите название задачи';
-        return;
+    createTask() {
+      try {
+        this.items.push(createItem(this.items, this.newTitle));
+        this.newTitle = '';
+        this.formError = '';
+        this.activeFilter = 'all';
+        this.searchQuery = '';
+        this.previewState = null;
+      } catch (error) {
+        this.formError = error.message;
       }
-
-      const nextId = this.items.reduce((maxId, item) => Math.max(maxId, item.id), 0) + 1;
-
-      this.items.push({
-        id: nextId,
-        title,
-        status: 'new',
-        priority: 1,
-      });
-
-      this.newTitle = '';
-      this.formError = '';
-      this.activeFilter = 'all';
-      this.searchQuery = '';
-      this.previewState = null;
     },
     changeStatus(id) {
-      const statusOrder = ['new', 'doing', 'done'];
       const item = this.items.find((entry) => entry.id === id);
 
-      if (!item) {
-        return;
+      if (item) {
+        item.status = nextStatus(item.status);
+        this.previewState = null;
       }
-
-      const currentIndex = statusOrder.indexOf(item.status);
-      item.status = statusOrder[(currentIndex + 1) % statusOrder.length];
-      this.previewState = null;
     },
-    removeItem(id) {
-      this.items = this.items.filter((item) => item.id !== id);
+    deleteTask(id) {
+      this.items = removeItem(this.items, id);
       this.previewState = null;
     },
     setPreviewState(state) {
-      const exists = this.uiStates.some((entry) => entry.state === state);
-
-      if (exists) {
+      if (this.uiStates.some((entry) => entry.state === state)) {
         this.previewState = state;
       }
     },
@@ -204,7 +152,7 @@ export default {
             <h2>Добавить задачу</h2>
           </div>
         </div>
-        <form class="create-form" @submit.prevent="createItem">
+        <form class="create-form" @submit.prevent="createTask">
           <label class="sr-only" for="task-title">Название задачи</label>
           <input
             id="task-title"
@@ -274,7 +222,7 @@ export default {
           v-else
           :items="visibleItems"
           @select="changeStatus"
-          @remove="removeItem"
+          @remove="deleteTask"
         />
       </section>
 
