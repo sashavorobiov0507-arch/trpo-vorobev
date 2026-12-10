@@ -1,12 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', Arial, sans-serif;
+  font-family: Arial, sans-serif;
   color: #202638;
   background: #f4f6fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  font-smooth: always;
   font-optical-sizing: auto;
   font-weight: 400;
   --muted: #81899b;
@@ -59,7 +58,7 @@ input:focus-visible {
   align-items: center;
   gap: 11px;
   color: #252b3b;
-  font-family: Manrope, sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 17px;
   font-weight: 800;
   text-decoration: none;
