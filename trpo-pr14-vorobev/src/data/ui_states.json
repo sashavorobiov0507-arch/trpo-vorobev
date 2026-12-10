@@ -1,0 +1,6 @@
+[
+  { "state": "loading", "title": "Загрузка" },
+  { "state": "error", "title": "Ошибка" },
+  { "state": "empty", "title": "Пустой список" },
+  { "state": "success", "title": "Данные загружены" }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": 1, "title": "Подготовить отчёт", "status": "doing", "priority": 2 },
+  { "id": 2, "title": "Проверить требования", "status": "done", "priority": 3 },
+  { "id": 3, "title": "Сделать макет", "status": "new", "priority": 1 },
+  { "id": 4, "title": "Обновить документацию", "status": "doing", "priority": 2 },
+  { "id": 5, "title": "Проверить сборку", "status": "done", "priority": 3 },
+  { "id": 6, "title": "Подготовить тесты", "status": "new", "priority": 1 },
+  { "id": 7, "title": "Исправить замечания", "status": "doing", "priority": 2 },
+  { "id": 8, "title": "Сдать практическую", "status": "new", "priority": 3 }
+]
